@@ -149,6 +149,7 @@ main.go             entry point
 src/
   cli/              the command, its usage page and its exit codes
   envfile/          reads a .env as Deno and Node.js do, and changes one key
+  prompt/           the hidden prompt at a terminal
 docs/
   reference.md      the commands, the refusals, and how a file is read and written
 SKILL.md            rules for coding agents that handle a .env

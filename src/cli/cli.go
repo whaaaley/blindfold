@@ -3,6 +3,8 @@ package cli
 import (
 	"fmt"
 	"io"
+
+	"github.com/whaaaley/tacet/src/envfile"
 )
 
 const page = `NAME
@@ -61,6 +63,45 @@ func Run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 		fmt.Fprint(stdout, page)
 		return 0
 	}
-	fmt.Fprint(stderr, "tacet: this command is not built yet\nnext: wait for the first release\n")
-	return 1
+	out, told, problem := answer(args, stdin, stderr)
+	if problem != nil {
+		fmt.Fprintf(stderr, "tacet: %s\nnext: %s\n", problem.Reason, problem.Next)
+		return 1
+	}
+	fmt.Fprintln(stderr, told)
+	if _, err := io.WriteString(stdout, out); err != nil {
+		fmt.Fprintf(stderr, "tacet: can't print the list: %v\nnext: run it again, and read all it prints\n", err)
+		return 1
+	}
+	return 0
+}
+
+// answer gives what goes to standard output, and what it did for standard error.
+func answer(args []string, stdin io.Reader, stderr io.Writer) (out, told string, problem *envfile.Problem) {
+	asked, problem := parse(args)
+	if problem != nil {
+		return "", "", problem
+	}
+	for _, path := range []*string{&asked.path, &asked.from} {
+		if *path == "" {
+			continue
+		}
+		whole, err := absolute(*path)
+		if err != nil {
+			return "", "", &envfile.Problem{Reason: fmt.Sprintf("can't tell where %s is: %v", *path, err), Next: "give the whole path"}
+		}
+		*path = whole
+	}
+	switch asked.verb {
+	case "set":
+		told, problem = set(asked, stdin, stderr)
+	case "remove":
+		told, problem = remove(asked)
+	case "copy":
+		told, problem = duplicate(asked)
+	default:
+		out, problem = list(asked.path)
+		told = "Read " + asked.path
+	}
+	return out, told, problem
 }
