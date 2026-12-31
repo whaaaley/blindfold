@@ -1,0 +1,95 @@
+[files]
+[files.".canon-shared/owner.toml"]
+
+[[files.".canon-shared/owner.toml".file]]
+why = "owner.toml leaves every public project; standards checks for the name itself."
+verdict = "project"
+behavior = "which shared rule files the project holds"
+[files.".canon-shared/readme.toml"]
+
+[[files.".canon-shared/readme.toml".16299b36d3cd]]
+why = "A new project starts with the newest shared rules, and motto takes them with its next release."
+verdict = "project"
+behavior = "which README rules canon checks"
+
+[[files.".canon-shared/readme.toml".9f8f5c66531d]]
+why = "A new project starts with the newest shared rules, and motto takes them with its next release."
+verdict = "project"
+behavior = "which README rules canon checks"
+
+[[files.".canon-shared/readme.toml".da44183880ae]]
+why = "A new project starts with the newest shared rules, and motto takes them with its next release."
+verdict = "project"
+behavior = "which README rules canon checks"
+[files.".canon/scripts.toml"]
+
+[[files.".canon/scripts.toml".6b6a3a09e28e]]
+why = "No script here ends in .sh, since tacet has no size chart."
+verdict = "project"
+behavior = "which files the shell rule reads"
+[files.".github/workflows/check.yaml"]
+
+[[files.".github/workflows/check.yaml".306cdaf21b03]]
+why = "The comment names the project the checks belong to."
+verdict = "project"
+behavior = "none, the comment names this project"
+
+[[files.".github/workflows/check.yaml".487e1c1881d9]]
+why = "A new project starts at the newest release of each tool, and motto moves its pins with its own next release."
+verdict = "project"
+behavior = "which released version of the tool checks or releases the project"
+
+[[files.".github/workflows/check.yaml".5551cb2527df]]
+why = "A new project starts at the newest release of each tool, and motto moves its pins with its own next release."
+verdict = "project"
+behavior = "which released version of the tool checks or releases the project"
+
+[[files.".github/workflows/check.yaml".ede6b36c87d0]]
+why = "A new project starts with the check, and motto takes it once the maintainer opens its locked files."
+verdict = "project"
+behavior = "whether lint reads the file names"
+[files.".github/workflows/release.yaml"]
+
+[[files.".github/workflows/release.yaml".629f2f6a7467]]
+why = "A new project starts at the newest release of each tool, and motto moves its pins with its own next release."
+verdict = "project"
+behavior = "which released version of the tool checks or releases the project"
+[files.".hooks/commit-msg"]
+
+[[files.".hooks/commit-msg".a9a7ac8a431d]]
+why = "A new project starts at the newest release of each tool, and motto moves its pins with its own next release."
+verdict = "project"
+behavior = "which released version of the tool checks or releases the project"
+[files.".hooks/pre-commit"]
+
+[[files.".hooks/pre-commit".65575030faf9]]
+why = "A new project starts with the check, and motto takes it once the maintainer opens its locked files."
+verdict = "project"
+behavior = "whether a commit with a wrong file name is stopped"
+[files."scripts/check"]
+
+[[files."scripts/check".0dd64088bf86]]
+why = "A new project starts with the check, and motto takes it once the maintainer opens its locked files."
+verdict = "project"
+behavior = "whether scripts/check has cov"
+
+[[files."scripts/check".47a5457ef4ae]]
+why = "A new project starts with the check, and motto takes it once the maintainer opens its locked files."
+verdict = "project"
+behavior = "whether scripts/check has cov"
+
+[[files."scripts/check".c84e47af14f4]]
+why = "Tacet has no size chart to check, and lint reads the file names here before a push."
+verdict = "project"
+behavior = "what lint checks beside the code"
+
+[[files."scripts/check".dc55e654b52d]]
+why = "The comment names the project the checks belong to."
+verdict = "project"
+behavior = "none, the comment names this project"
+[files."scripts/loc.sh"]
+
+[[files."scripts/loc.sh".file]]
+why = "Tacet has no size chart, and stave draws one if it ever gets it."
+verdict = "project"
+behavior = "which program draws the size chart"
