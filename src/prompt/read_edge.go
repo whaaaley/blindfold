@@ -1,7 +1,6 @@
 package prompt
 
 import (
-	"errors"
 	"io"
 	"os"
 	"os/signal"
@@ -23,9 +22,6 @@ func Read(in io.Reader, out io.Writer, question string) (value []byte, asked boo
 	return value, true, err
 }
 
-// ErrStopped is a signal at the prompt, by when the terminal shows what is typed again.
-var ErrStopped = errors.New("stopped at the prompt")
-
 func ask(terminal *os.File, out io.Writer, question string) ([]byte, error) {
 	stop := make(chan os.Signal, 1)
 	signal.Notify(stop, os.Interrupt, syscall.SIGTERM, syscall.SIGHUP)
@@ -40,43 +36,32 @@ func ask(terminal *os.File, out io.Writer, question string) ([]byte, error) {
 	defer io.WriteString(out, "\x1b[?2004l\r\n")
 
 	chunks := make(chan []byte)
-	done := make(chan struct{})
-	defer close(done)
-	go func() {
-		defer close(chunks)
-		for {
-			chunk := make([]byte, 4096)
-			size, err := terminal.Read(chunk)
-			if size > 0 {
-				select {
-				case chunks <- chunk[:size]:
-				case <-done:
-					return
-				}
-			}
-			if err != nil {
-				return
-			}
-		}
-	}()
-
-	stopped := false
-	value, err := collect(func(wait time.Duration) []byte {
+	go pass(terminal, chunks)
+	return collect(func(wait time.Duration) ([]byte, error) {
 		var late <-chan time.Time
 		if wait > 0 {
 			late = time.After(wait)
 		}
 		select {
 		case chunk := <-chunks:
-			return chunk
+			return chunk, nil
 		case <-late:
+			return nil, nil
 		case <-stop:
-			stopped = true
+			return nil, ErrStopped
 		}
-		return nil
 	})
-	if stopped {
-		return nil, ErrStopped
+}
+
+// pass hands on what the terminal sends, until it closes. The program ends soon after the line, and this with it.
+func pass(terminal io.Reader, chunks chan<- []byte) {
+	defer close(chunks)
+	for {
+		chunk := make([]byte, 4096)
+		size, err := terminal.Read(chunk)
+		if err != nil {
+			return
+		}
+		chunks <- chunk[:size]
 	}
-	return value, err
 }

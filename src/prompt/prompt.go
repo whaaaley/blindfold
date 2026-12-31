@@ -21,6 +21,8 @@ var (
 	ErrCancelled = errors.New("cancelled at the prompt")
 	ErrPasted    = errors.New("the prompt takes one line, and more was pasted")
 	ErrClosed    = errors.New("the terminal closed before a value was entered")
+	// ErrStopped is a signal, by when the terminal shows what is typed again.
+	ErrStopped = errors.New("stopped at the prompt")
 )
 
 const (
@@ -109,23 +111,36 @@ func (s State) drain(chunk []byte) State {
 
 // collect reads a line. next waits for bytes, for ever when wait is 0, and gives none when nothing came or the terminal closed.
 // After a paste or a cancel it goes on until all is quiet, or the rest would show on the screen.
-func collect(next func(wait time.Duration) []byte) ([]byte, error) {
+func collect(next func(wait time.Duration) ([]byte, error)) ([]byte, error) {
 	var state State
 	for state.Status == Typing {
-		chunk := next(0)
+		chunk, err := next(0)
+		if err != nil {
+			return nil, err
+		}
 		if len(chunk) == 0 {
 			return nil, ErrClosed
 		}
 		state = state.Apply(chunk)
 	}
 	for state.Pasting {
-		chunk := next(stalled)
+		chunk, err := next(stalled)
+		if err != nil {
+			return nil, err
+		}
 		if len(chunk) == 0 {
 			break
 		}
 		state = state.Apply(chunk)
 	}
-	for len(next(quiet)) > 0 {
+	for {
+		chunk, err := next(quiet)
+		if err != nil {
+			return nil, err
+		}
+		if len(chunk) == 0 {
+			break
+		}
 		if state.Status == Done {
 			state = State{Status: Pasted}
 		}

@@ -63,15 +63,21 @@ func TestCollect(t *testing.T) {
 		{[]string{"\x1b[200~a\n"}, "", ErrPasted},
 		{[]string{"a\x03", "b"}, "", ErrCancelled},
 		{[]string{"a"}, "", ErrClosed},
+		{[]string{"a", "stop"}, "", ErrStopped},
+		{[]string{"\x1b[200~a\n", "stop"}, "", ErrStopped},
+		{[]string{"a\r", "stop"}, "", ErrStopped},
 	} {
 		left := c.chunks
-		got, err := collect(func(time.Duration) []byte {
+		got, err := collect(func(time.Duration) ([]byte, error) {
 			if len(left) == 0 {
-				return nil
+				return nil, nil
 			}
 			chunk := left[0]
 			left = left[1:]
-			return []byte(chunk)
+			if chunk == "stop" {
+				return nil, ErrStopped
+			}
+			return []byte(chunk), nil
 		})
 		if string(got) != c.want || err != c.err || len(left) > 0 {
 			t.Errorf("%q: got %q %v, with %q unread", c.chunks, got, err, left)
