@@ -63,14 +63,7 @@ jobs:
 
       - name: Lint
         if: ${{ !cancelled() }}
-        run: |
-          GOBIN="$RUNNER_TEMP" go install github.com/whaaaley/dogtag@v0.5.2
-          PATH="$RUNNER_TEMP:$PATH" scripts/check lint
-
-      # A switch on one of the project's own enum types names each value; the ignored enums are Go's.
-      - name: Exhaustive switches
-        if: ${{ !cancelled() }}
-        run: go run github.com/nishanths/exhaustive/cmd/exhaustive@v0.18.0 -typeignore '^(regexp/syntax|reflect)\.' ./...
+        run: scripts/check lint
 
       - name: Canon rules
         if: ${{ !cancelled() }}

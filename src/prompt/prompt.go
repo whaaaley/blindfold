@@ -146,6 +146,7 @@ func collect(next func(wait time.Duration) ([]byte, error)) ([]byte, error) {
 		}
 	}
 	switch state.Status {
+	case Typing, Done:
 	case Cancelled:
 		return nil, ErrCancelled
 	case Pasted:

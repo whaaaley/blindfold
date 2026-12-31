@@ -3,7 +3,7 @@
 <p align="center">
   <a href="https://github.com/whaaaley/tacet/actions/workflows/release.yaml"><img src="https://github.com/whaaaley/tacet/actions/workflows/release.yaml/badge.svg" alt="Release"></a>
   <a href="https://pkg.go.dev/github.com/whaaaley/tacet"><img src="https://pkg.go.dev/badge/github.com/whaaaley/tacet.svg" alt="Go Reference"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/MIT-blue" alt="License: MIT"></a>
 </p>
 
 **Changes a `.env` file without ever showing a value.**
@@ -163,7 +163,7 @@ countersign.toml    the checks and hooks only the maintainer may approve changes
 .gitattributes      checks every text file out with LF line endings, on every platform
 scripts/
   check             runs the lint, test and rule checks
-.github/workflows/  the checks, the file names, and the release of main after them
+.github/workflows/  the checks, and the release of main after them
 ```
 
 ## Testing instructions

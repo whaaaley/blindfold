@@ -22,11 +22,6 @@ behavior = "none, the comment names this project"
 why = "A new project starts at the newest release of each tool, and motto moves its pins with its own next release."
 verdict = "project"
 behavior = "which released version of the tool checks or releases the project"
-
-[[files.".github/workflows/check.yaml".ede6b36c87d0]]
-why = "A new project starts with the check, and motto takes it once the maintainer opens its locked files."
-verdict = "project"
-behavior = "whether lint reads the file names"
 [files.".github/workflows/release.yaml"]
 
 [[files.".github/workflows/release.yaml".629f2f6a7467]]
@@ -47,20 +42,10 @@ verdict = "project"
 behavior = "whether a commit with a wrong file name is stopped"
 [files."scripts/check"]
 
-[[files."scripts/check".0dd64088bf86]]
-why = "A new project starts with the check, and motto takes it once the maintainer opens its locked files."
+[[files."scripts/check".2eec057fbd0f]]
+why = "No size chart is drawn here, so lint has none to check."
 verdict = "project"
-behavior = "whether scripts/check has cov"
-
-[[files."scripts/check".47a5457ef4ae]]
-why = "A new project starts with the check, and motto takes it once the maintainer opens its locked files."
-verdict = "project"
-behavior = "whether scripts/check has cov"
-
-[[files."scripts/check".c84e47af14f4]]
-why = "Tacet has no size chart to check, and lint reads the file names here before a push."
-verdict = "project"
-behavior = "what lint checks beside the code"
+behavior = "whether lint checks a size chart"
 
 [[files."scripts/check".dc55e654b52d]]
 why = "The comment names the project the checks belong to."
