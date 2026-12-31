@@ -47,6 +47,11 @@ why = "No size chart is drawn here, so lint has none to check."
 verdict = "project"
 behavior = "whether lint checks a size chart"
 
+[[files."scripts/check".d202a37e6699]]
+why = "Motto's line lets the script find and stop itself on Windows. Its own mended line waits for the maintainer."
+verdict = "project"
+behavior = "which systems the search for left processes runs on"
+
 [[files."scripts/check".dc55e654b52d]]
 why = "The comment names the project the checks belong to."
 verdict = "project"
