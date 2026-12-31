@@ -7,7 +7,7 @@ verdict = "project"
 behavior = "which shared rule files the project holds"
 [files.".canon/scripts.toml"]
 
-[[files.".canon/scripts.toml".6b6a3a09e28e]]
+[[files.".canon/scripts.toml".3d0798663095]]
 why = "No script here ends in .sh, since tacet has no size chart."
 verdict = "project"
 behavior = "which files the shell rule reads"
@@ -42,23 +42,12 @@ verdict = "project"
 behavior = "whether a commit with a wrong file name is stopped"
 [files."scripts/check"]
 
-[[files."scripts/check".2eec057fbd0f]]
+[[files."scripts/check".7e400bf05d64]]
 why = "No size chart is drawn here, so lint has none to check."
 verdict = "project"
 behavior = "whether lint checks a size chart"
-
-[[files."scripts/check".d202a37e6699]]
-why = "Motto's line lets the script find and stop itself on Windows. Its own mended line waits for the maintainer."
-verdict = "project"
-behavior = "which systems the search for left processes runs on"
 
 [[files."scripts/check".dc55e654b52d]]
 why = "The comment names the project the checks belong to."
 verdict = "project"
 behavior = "none, the comment names this project"
-[files."scripts/loc.sh"]
-
-[[files."scripts/loc.sh".file]]
-why = "Tacet has no size chart, and stave draws one if it ever gets it."
-verdict = "project"
-behavior = "which program draws the size chart"
