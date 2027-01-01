@@ -1,4 +1,4 @@
-module github.com/whaaaley/tacet
+module github.com/whaaaley/blindfold
 
 go 1.27.4
 

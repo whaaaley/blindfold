@@ -1,16 +1,16 @@
 # Reference
 
-Every command of tacet, what it prints, and how it reads and writes a `.env` file.
+Every command of blindfold, what it prints, and how it reads and writes a `.env` file.
 
 ## Commands
 
 | Command | What it does |
 | --- | --- |
-| `tacet read <path>` | lists the keys, with every value hidden |
-| `tacet <path>` | the same as `read` |
-| `tacet set <path> <KEY>` | adds a key, and creates the file when there is none |
-| `tacet remove <path> <KEY>` | deletes a key and every line of its value |
-| `tacet copy <from> <to> <KEY>` | writes a key's value from one file into another |
+| `blindfold read <path>` | lists the keys, with every value hidden |
+| `blindfold <path>` | the same as `read` |
+| `blindfold set <path> <KEY>` | adds a key, and creates the file when there is none |
+| `blindfold remove <path> <KEY>` | deletes a key and every line of its value |
+| `blindfold copy <from> <to> <KEY>` | writes a key's value from one file into another |
 
 A key is an uppercase letter, then uppercase letters, digits or underscores, such as `STRIPE_KEY`.
 
@@ -19,7 +19,7 @@ A key is an uppercase letter, then uppercase letters, digits or underscores, suc
 | `--overwrite` | `set`, `copy` | replaces a key that is there already |
 | `--empty` | `set` | writes the key with no value, and nothing else |
 
-A flag stands anywhere after `tacet`. Everything after `--` is a path or a key, so a path may begin with a dash.
+A flag stands anywhere after `blindfold`. Everything after `--` is a path or a key, so a path may begin with a dash.
 
 ## What read prints
 
@@ -43,7 +43,7 @@ A value that names a variable the file doesn't define, such as `$HOME`, counts a
 From standard input, without its last line break:
 
 ```sh
-pass show stripe | tacet set .env STRIPE_KEY
+pass show stripe | blindfold set .env STRIPE_KEY
 ```
 
 At a terminal it asks instead, and shows nothing of what is typed. Enter ends it, and Ctrl-C or Ctrl-D cancels. The prompt takes one line, so a value of several lines has to be piped in.
@@ -54,7 +54,7 @@ An empty value needs `--empty`. A shell often gives a program an empty input, an
 
 ## How a file is read
 
-Tacet reads a file as Deno's `--env-file` does, which follows Node.js. Some of it surprises:
+Blindfold reads a file as Deno's `--env-file` does, which follows Node.js. Some of it surprises:
 
 - A backslash doesn't escape a quote: `A="one \"` ends on its own line.
 - A quoted value runs to its closing quote, over as many lines as it needs.
@@ -77,7 +77,7 @@ The new text goes into a file beside the old one, which then takes its place, so
 Each refusal says why and what to do, on standard error, and leaves the file as it was:
 
 ```
-tacet: STRIPE_KEY is already in /home/ada/shop/.env
+blindfold: STRIPE_KEY is already in /home/ada/shop/.env
 next: pass --overwrite to replace its value
 ```
 

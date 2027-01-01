@@ -35,7 +35,7 @@ var (
 
 const byHand = "have a person mend that line in an editor, then run it again"
 
-// ValidKey says whether tacet lists and changes a key of this name.
+// ValidKey says whether blindfold lists and changes a key of this name.
 func ValidKey(key string) bool { return keyForm.MatchString(key) }
 
 // Parse lists the keys, and refuses a file that no program would read as it looks.
@@ -115,7 +115,7 @@ func find(name, text, key string) (*Entry, *Problem) {
 	}
 	switch {
 	case other != nil:
-		return nil, &Problem{fmt.Sprintf("%s stands on %s of %s in a form that tacet doesn't change", key, lines(other), name), "have a person write it as " + key + "=<value> in an editor, without export and without spaces around the ="}
+		return nil, &Problem{fmt.Sprintf("%s stands on %s of %s in a form that blindfold doesn't change", key, lines(other), name), "have a person write it as " + key + "=<value> in an editor, without export and without spaces around the ="}
 	case len(held) > 1:
 		return nil, &Problem{fmt.Sprintf("%s stands in %s more than once, on %s", key, name, lines(held)), "have a person delete all but one in an editor. The first is the one that counts"}
 	case held == nil:
@@ -162,13 +162,13 @@ func Value(name, text, key string) (string, *Problem) {
 	read := scan(text)
 	value := read[slices.IndexFunc(read, func(entry scanned) bool { return entry.Key == key })].value
 	if strings.Contains(value, "\x00") {
-		return "", &Problem{key + " in " + name + " names a variable that the file doesn't define, so its value isn't known", "set it with tacet set, from what fills that variable"}
+		return "", &Problem{key + " in " + name + " names a variable that the file doesn't define, so its value isn't known", "set it with blindfold set, from what fills that variable"}
 	}
 	return value, nil
 }
 
 func absent(name, key string) *Problem {
-	return &Problem{key + " is not in " + name, "run tacet read " + name + " for the keys it holds"}
+	return &Problem{key + " is not in " + name, "run blindfold read " + name + " for the keys it holds"}
 }
 
 // Set gives the text with the key set to the value: in place of the old lines, or at the end.

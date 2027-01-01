@@ -4,19 +4,19 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/whaaaley/tacet/src/envfile"
+	"github.com/whaaaley/blindfold/src/envfile"
 )
 
 const page = `NAME
-    tacet - changes a .env file without ever showing a value
+    blindfold - changes a .env file without ever showing a value
 
 SYNOPSIS
-    tacet read <path>
-    tacet set <path> <KEY> [--overwrite] [--empty]
-    tacet remove <path> <KEY>
-    tacet copy <from> <to> <KEY> [--overwrite]
-    tacet --version
-    tacet help
+    blindfold read <path>
+    blindfold set <path> <KEY> [--overwrite] [--empty]
+    blindfold remove <path> <KEY>
+    blindfold copy <from> <to> <KEY> [--overwrite]
+    blindfold --version
+    blindfold help
 
 DESCRIPTION
     read lists the keys as KEY=*** with a value and KEY= without one,
@@ -42,7 +42,7 @@ OPTIONS
         Let set write the key with no value.
 
     --version, -v
-        Print the version tacet was built at, such as v0.1.4, or
+        Print the version blindfold was built at, such as v0.1.4, or
         (devel) for a build outside a release.
 
     help, --help, -h
@@ -56,7 +56,7 @@ EXIT STATUS
 // Run answers one command line.
 func Run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	if len(args) == 1 && (args[0] == "--version" || args[0] == "-v") {
-		fmt.Fprintln(stdout, "tacet "+version())
+		fmt.Fprintln(stdout, "blindfold "+version())
 		return 0
 	}
 	if len(args) == 1 && (args[0] == "help" || args[0] == "--help" || args[0] == "-h") {
@@ -65,12 +65,12 @@ func Run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	}
 	out, told, problem := answer(args, stdin, stderr)
 	if problem != nil {
-		fmt.Fprintf(stderr, "tacet: %s\nnext: %s\n", problem.Reason, problem.Next)
+		fmt.Fprintf(stderr, "blindfold: %s\nnext: %s\n", problem.Reason, problem.Next)
 		return 1
 	}
 	fmt.Fprintln(stderr, told)
 	if _, err := io.WriteString(stdout, out); err != nil {
-		fmt.Fprintf(stderr, "tacet: can't print the list: %v\nnext: run it again, and read all it prints\n", err)
+		fmt.Fprintf(stderr, "blindfold: can't print the list: %v\nnext: run it again, and read all it prints\n", err)
 		return 1
 	}
 	return 0

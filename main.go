@@ -3,7 +3,7 @@ package main
 import (
 	"os"
 
-	"github.com/whaaaley/tacet/src/cli"
+	"github.com/whaaaley/blindfold/src/cli"
 )
 
 func main() {

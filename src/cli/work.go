@@ -8,8 +8,8 @@ import (
 	"io/fs"
 	"unicode/utf8"
 
-	"github.com/whaaaley/tacet/src/envfile"
-	"github.com/whaaaley/tacet/src/prompt"
+	"github.com/whaaaley/blindfold/src/envfile"
+	"github.com/whaaaley/blindfold/src/prompt"
 )
 
 const untouched = "run it again. The file is as it was"
@@ -21,7 +21,7 @@ func text(path string) (string, *envfile.Problem) {
 		if _, err := read(path + ".template"); err == nil {
 			return "", &envfile.Problem{Reason: "there is no " + path, Next: "copy " + path + ".template to start one"}
 		}
-		return "", &envfile.Problem{Reason: "there is no " + path, Next: "look at the path. tacet set makes a new file"}
+		return "", &envfile.Problem{Reason: "there is no " + path, Next: "look at the path. blindfold set makes a new file"}
 	}
 	if err != nil {
 		return "", &envfile.Problem{Reason: fmt.Sprintf("can't read %s: %v", path, err), Next: "give the path of a file that you may read"}

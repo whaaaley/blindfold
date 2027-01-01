@@ -8,12 +8,12 @@ behavior = "which shared rule files the project holds"
 [files.".canon/scripts.toml"]
 
 [[files.".canon/scripts.toml".3d0798663095]]
-why = "No script here ends in .sh, since tacet has no size chart."
+why = "No script here ends in .sh, since blindfold has no size chart."
 verdict = "project"
 behavior = "which files the shell rule reads"
 [files.".github/workflows/check.yaml"]
 
-[[files.".github/workflows/check.yaml".306cdaf21b03]]
+[[files.".github/workflows/check.yaml".3c18c4e63e4a]]
 why = "The comment names the project the checks belong to."
 verdict = "project"
 behavior = "none, the comment names this project"

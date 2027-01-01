@@ -160,8 +160,8 @@ func TestExists(t *testing.T) {
 	for text, reason := range map[string]string{
 		"A=1\n":                "A is already in .env",
 		"A=1\nB=2\nA=3\nA=4\n": "A stands in .env more than once, on lines 1, 3 and 4",
-		"B=1\nexport A=2\n":    "A stands on line 2 of .env in a form that tacet doesn't change",
-		"A = 2\n":              "A stands on line 1 of .env in a form that tacet doesn't change",
+		"B=1\nexport A=2\n":    "A stands on line 2 of .env in a form that blindfold doesn't change",
+		"A = 2\n":              "A stands on line 1 of .env in a form that blindfold doesn't change",
 		"\ufeffA=1\n":          ".env begins with a byte order mark",
 		"B=\"" + secret + "\n": "line 1 of .env opens a quote that never closes",
 	} {

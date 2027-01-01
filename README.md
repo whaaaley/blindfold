@@ -1,8 +1,8 @@
-<h1 align="center">tacet</h1>
+<h1 align="center">blindfold</h1>
 
 <p align="center">
-  <a href="https://github.com/whaaaley/tacet/actions/workflows/release.yaml"><img src="https://github.com/whaaaley/tacet/actions/workflows/release.yaml/badge.svg" alt="Release"></a>
-  <a href="https://pkg.go.dev/github.com/whaaaley/tacet"><img src="https://pkg.go.dev/badge/github.com/whaaaley/tacet.svg" alt="Go Reference"></a>
+  <a href="https://github.com/whaaaley/blindfold/actions/workflows/release.yaml"><img src="https://github.com/whaaaley/blindfold/actions/workflows/release.yaml/badge.svg" alt="Release"></a>
+  <a href="https://pkg.go.dev/github.com/whaaaley/blindfold"><img src="https://pkg.go.dev/badge/github.com/whaaaley/blindfold.svg" alt="Go Reference"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/MIT-blue" alt="License: MIT"></a>
 </p>
 
@@ -11,11 +11,11 @@
 A coding agent that opens a `.env` file to add one key has read every secret in it, and so has the record of its conversation.
 The same goes for a person who shares their screen.
 
-Tacet lists the keys, says which are filled in, and adds, copies or removes one at a time.
+Blindfold lists the keys, says which are filled in, and adds, copies or removes one at a time.
 No command prints a value, and none has a flag that would.
 
 ```
-$ tacet read .env
+$ blindfold read .env
 Read /home/ada/shop/.env
 API_URL=***
 API_TOKEN=
@@ -32,8 +32,8 @@ carrying no value: API_TOKEN
 With [Go](https://go.dev/dl/) 1.21 or later, run:
 
 ```sh
-go install github.com/whaaaley/tacet@latest
-tacet --version
+go install github.com/whaaaley/blindfold@latest
+blindfold --version
 ```
 
 If the second line says `command not found`, add Go's bin folder, usually `~/go/bin`, to your `PATH`.
@@ -43,8 +43,8 @@ If the second line says `command not found`, add Go's bin folder, usually `~/go/
 Make a file with one key, then list it:
 
 ```sh
-openssl rand -hex 32 | tacet set .env SESSION_SECRET
-tacet read .env
+openssl rand -hex 32 | blindfold set .env SESSION_SECRET
+blindfold read .env
 ```
 
 It prints `SESSION_SECRET=***`. The secret went from one program into the file, and nobody saw it.
@@ -54,23 +54,23 @@ It prints `SESSION_SECRET=***`. The secret went from one program into the file, 
 An agent is often asked whether a key is set, or to add one. Neither needs the values, but `cat`, `grep` and an editor show them all.
 What an agent reads goes to a model's provider and into a log, so a secret it has seen is one to replace.
 
-In a score, tacet tells a player to stay silent.
+Blindfold works on your secrets without anyone seeing them.
 
 ## Usage
 
-`tacet help` prints this page, and `tacet --help` prints the same.
+`blindfold help` prints this page, and `blindfold --help` prints the same.
 
 ```
 NAME
-    tacet - changes a .env file without ever showing a value
+    blindfold - changes a .env file without ever showing a value
 
 SYNOPSIS
-    tacet read <path>
-    tacet set <path> <KEY> [--overwrite] [--empty]
-    tacet remove <path> <KEY>
-    tacet copy <from> <to> <KEY> [--overwrite]
-    tacet --version
-    tacet help
+    blindfold read <path>
+    blindfold set <path> <KEY> [--overwrite] [--empty]
+    blindfold remove <path> <KEY>
+    blindfold copy <from> <to> <KEY> [--overwrite]
+    blindfold --version
+    blindfold help
 
 DESCRIPTION
     read lists the keys as KEY=*** with a value and KEY= without one,
@@ -96,7 +96,7 @@ OPTIONS
         Let set write the key with no value.
 
     --version, -v
-        Print the version tacet was built at, such as v0.1.4, or
+        Print the version blindfold was built at, such as v0.1.4, or
         (devel) for a build outside a release.
 
     help, --help, -h
@@ -114,7 +114,7 @@ EXIT STATUS
 **Takes a value unseen.** `set` reads it from another program or a hidden prompt. For a value that only a person has, an agent can open a dialog:
 
 ```sh
-zenity --password --title="Stripe key" | tacet set .env STRIPE_KEY
+zenity --password --title="Stripe key" | blindfold set .env STRIPE_KEY
 ```
 
 **Copies between files.** `copy` moves a secret that two projects share, without a stop on the way.
@@ -127,12 +127,12 @@ zenity --password --title="Stripe key" | tacet set .env STRIPE_KEY
 
 ## Performance
 
-Tacet reads and writes one small file, so it is done before you notice.
+Blindfold reads and writes one small file, so it is done before you notice.
 
 ## Compared with others
 
 ```
-                              Tacet            An editor        A secrets manager
+                              Blindfold        An editor        A secrets manager
 Shows the values              never            all of them      when asked
 Keeps your .env as it is      yes              yes              often replaces it
 Says which keys are missing   yes              no               some do
@@ -144,7 +144,7 @@ Choose [SOPS](https://getsops.io/) to keep secrets encrypted in a repository.
 
 ### No advertisements
 
-Your terminal is no billboard. Tacet prints what you asked for and nothing about anything else, and it always will.
+Your terminal is no billboard. Blindfold prints what you asked for and nothing about anything else, and it always will.
 
 That shouldn't need saying. But from July 2025 to September 2026, [dotenv](https://github.com/motdotla/dotenv/blob/master/CHANGELOG.md) 17 printed lines like this one into other people's programs as they started:
 
@@ -167,10 +167,10 @@ docs/
 SKILL.md            rules for coding agents that handle a .env
 AGENTS.md           links to this README, for coding agents
 CLAUDE.md           links to this README, for Claude Code
-.canon/             tacet's rules, checked by canon
+.canon/             blindfold's rules, checked by canon
 .canon-shared/      the canon rules shared word for word with the sibling projects
 .hooks/             the maintainer's Git hooks
-.parity/            which files tacet keeps in step with its sibling projects
+.parity/            which files blindfold keeps in step with its sibling projects
 countersign.toml    the checks and hooks only the maintainer may approve changes to
 .gitattributes      checks every text file out with LF line endings, on every platform
 scripts/
@@ -195,11 +195,11 @@ A GitHub page passes with a description of 115 to 140 characters, a website, at 
 
 ## Releases
 
-Each push to `main` runs `.github/workflows/release.yaml`, which releases tacet with [cadence](https://github.com/whaaaley/cadence), at the version the workflow pins, once the checks pass.
+Each push to `main` runs `.github/workflows/release.yaml`, which releases blindfold with [cadence](https://github.com/whaaaley/cadence), at the version the workflow pins, once the checks pass.
 
 ## Code style
 
-Tacet is written in Go. Files that end in `_edge.go` reach outside the program, and no other does. `gofmt` formats the code and `go vet` checks it.
+Blindfold is written in Go. Files that end in `_edge.go` reach outside the program, and no other does. `gofmt` formats the code and `go vet` checks it.
 
 ## Unsupported
 
@@ -207,7 +207,7 @@ These were left out on purpose:
 
 - **Showing a value.** One flag for it would make every other command unsafe to trust.
 - **A value as an argument.** It would stand in the shell's history and in the list of programs.
-- **Encryption.** Tacet guards what is shown, and the file stays as readable as it was.
+- **Encryption.** Blindfold guards what is shown, and the file stays as readable as it was.
 
 ## Common issues
 
@@ -220,7 +220,7 @@ These were left out on purpose:
 ### No value arrived
 
 ```
-tacet: no value arrived
+blindfold: no value arrived
 ```
 
 **Why:** The program before the pipe printed nothing, or there was no pipe.
@@ -229,4 +229,4 @@ tacet: no value arrived
 
 ## License
 
-Tacet is released under the [MIT license](LICENSE).
+Blindfold is released under the [MIT license](LICENSE).

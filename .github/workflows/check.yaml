@@ -71,7 +71,7 @@ jobs:
           GOBIN="$RUNNER_TEMP" go install github.com/whaaaley/canon@v0.11.2
           PATH="$RUNNER_TEMP:$PATH" scripts/check decisions
 
-  # Tacet builds and runs on Linux, macOS and Windows, so vet and the tests run on each.
+  # Blindfold builds and runs on Linux, macOS and Windows, so vet and the tests run on each.
   test:
     name: Test (${{ matrix.os }})
     strategy:
