@@ -140,7 +140,19 @@ Encrypts the file             no               no               yes
 Needs an account              no               no               often
 ```
 
-Choose [SOPS](https://getsops.io/) or [dotenvx](https://dotenvx.com/) to keep secrets encrypted in a repository.
+Choose [SOPS](https://getsops.io/) to keep secrets encrypted in a repository.
+
+### No advertisements
+
+Your terminal is no billboard. Tacet prints what you asked for and nothing about anything else, and it always will.
+
+That shouldn't need saying. But from July 2025 to September 2026, [dotenv](https://github.com/motdotla/dotenv/blob/master/CHANGELOG.md) 17 printed lines like this one into other people's programs as they started:
+
+```
+encrypt with dotenvx: https://dotenvx.com
+```
+
+They were called tips, and were on unless you turned them off. Version 18 took them out.
 
 ## Project structure
 
