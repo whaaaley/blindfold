@@ -178,7 +178,7 @@ scripts/check decisions  # canon's rules in .canon/
 scripts/check github     # the page on GitHub, with gh
 ```
 
-[Dogtag](https://whaaaley.github.io/dogtag/) holds each name to Conventional Files, and [canon](https://github.com/whaaaley/canon) holds the code to its rules. Both have to be installed.
+[Dogtag](https://whaaaley.github.io/dogtag/) holds each name to Conventional Files, and [canon](https://github.com/whaaaley/canon) holds the code to its rules. Only canon has to be installed, since the script fetches dogtag itself.
 A GitHub page passes with a description of 115 to 140 characters, a website, at least five topics with `go` among them, and the three badges at the top of the README.
 
 ## Releases
